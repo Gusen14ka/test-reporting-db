@@ -1,0 +1,5 @@
+{
+  "baseUrl": "https://jsonplaceholder.typicode.com/",
+  "randomStringLength": 15,
+  "logBodyLimit": 200
+}
