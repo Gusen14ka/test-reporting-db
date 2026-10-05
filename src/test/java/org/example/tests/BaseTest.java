@@ -1,6 +1,7 @@
 package org.example.tests;
 
-import org.testng.annotations.AfterMethod;
+import org.example.db.DbConnection;
+import org.testng.annotations.AfterSuite;
 import org.testng.annotations.BeforeMethod;
 
 
@@ -9,7 +10,8 @@ public abstract class BaseTest {
     protected void beforeMethod() {
     }
 
-    @AfterMethod(alwaysRun = true)
-    public void afterTest() {
+    @AfterSuite(alwaysRun = true)
+    public void afterSuit() {
+        DbConnection.close();
     }
 }

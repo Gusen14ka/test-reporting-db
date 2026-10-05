@@ -7,12 +7,14 @@ import org.example.constants.MediaTypes;
 import org.example.data.ConfigManager;
 import org.example.data.TestDataManager;
 import org.example.data.schemas.GetPostTestSchema;
+import org.example.listeners.TestListener;
 import org.example.logger.Log;
 import org.example.models.request.PostRequest;
 import org.example.models.response.PostResponse;
 import org.example.models.response.UserResponse;
 import org.example.utils.RandomUtils;
 import org.testng.Assert;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 
@@ -22,6 +24,7 @@ import java.util.List;
 import java.util.Objects;
 
 
+@Listeners(TestListener.class)
 public class GetPostTest extends BaseTest {
     private static final String LOG_NAME = "Get Post Test";
 
