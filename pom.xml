@@ -13,8 +13,12 @@
       <maven.compiler.release>21</maven.compiler.release>
       <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
       <testng.version>7.12.0</testng.version>
+      <jackson.version>3.2.3</jackson.version>
       <lombok.version>1.18.46</lombok.version>
       <mysql.version>26.7.0</mysql.version>
+      <slf4j.version>2.0.16</slf4j.version>
+      <logback.version>1.6.3</logback.version>
+      <rest-assured.version>6.0.0</rest-assured.version>
   </properties>
 
   <dependencies>
@@ -23,6 +27,13 @@
           <artifactId>testng</artifactId>
           <version>${testng.version}</version>
           <scope>test</scope>
+      </dependency>
+
+      <dependency>
+          <groupId>tools.jackson.core</groupId>
+          <artifactId>jackson-databind</artifactId>
+          <version>${jackson.version}</version>
+          <scope>compile</scope>
       </dependency>
 
       <dependency>
@@ -37,6 +48,25 @@
           <artifactId>mysql-connector-j</artifactId>
           <version>${mysql.version}</version>
           <scope>compile</scope>
+      </dependency>
+
+      <dependency>
+          <groupId>org.slf4j</groupId>
+          <artifactId>slf4j-api</artifactId>
+          <version>${slf4j.version}</version>
+      </dependency>
+
+      <dependency>
+          <groupId>ch.qos.logback</groupId>
+          <artifactId>logback-classic</artifactId>
+          <version>${logback.version}</version>
+          <scope>runtime</scope>
+      </dependency>
+
+      <dependency>
+          <groupId>io.rest-assured</groupId>
+          <artifactId>rest-assured</artifactId>
+          <version>${rest-assured.version}</version>
       </dependency>
   </dependencies>
 </project>
