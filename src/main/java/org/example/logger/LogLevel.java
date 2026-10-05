@@ -8,7 +8,8 @@ import java.util.function.BiConsumer;
 public enum LogLevel {
     DEBUG(Logger::debug),
     INFO(Logger::info),
-    WARN(Logger::warn);
+    WARN(Logger::warn),
+    ERROR(Logger::error);
 
     private final BiConsumer<Logger, String> consumer;
 
