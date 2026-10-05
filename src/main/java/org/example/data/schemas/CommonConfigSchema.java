@@ -4,8 +4,8 @@ public record CommonConfigSchema(
         String baseUrl,
         int randomStringLength,
         int logBodyLimit,
-        String dbUrl,
-        String dbUserKey,
-        String dbPasswordKey
+        DataBaseSchema db,
+        ReportSchema report,
+        String browser
 ) {
 }

@@ -1,5 +1,17 @@
 {
   "baseUrl": "https://jsonplaceholder.typicode.com/",
   "randomStringLength": 15,
-  "logBodyLimit": 200
+  "logBodyLimit": 200,
+  "db": {
+    "url": "jdbc:mysql://localhost:3306/union_reporting",
+    "userKey": "DB_USER",
+    "passwordKey": "DB_PASSWORD"
+  },
+  "report": {
+    "projectName": "REST API DB Connection",
+    "authorName": "Gleb Gusev",
+    "login": "Gusen14ka",
+    "email": "faktur2005@yandex.ru",
+    "env": ""
+  }
 }
