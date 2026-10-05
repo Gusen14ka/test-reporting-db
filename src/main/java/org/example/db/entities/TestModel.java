@@ -21,6 +21,28 @@ public class TestModel {
     private String browser;
     private Long authorId;
 
+    public TestModel(String name,
+                     Integer statusId,
+                     String methodName,
+                     Long projectId,
+                     Long sessionId,
+                     LocalDateTime startTime,
+                     LocalDateTime endTime,
+                     String env,
+                     String browser,
+                     Long authorId) {
+        this.name = name;
+        this.statusId = statusId;
+        this.methodName = methodName;
+        this.projectId = projectId;
+        this.sessionId = sessionId;
+        this.startTime = startTime;
+        this.endTime = endTime;
+        this.env = env;
+        this.browser = browser;
+        this.authorId = authorId;
+    }
+
     public TestModel(TestModel other) {
         this.name = other.name;
         this.statusId = other.statusId;
