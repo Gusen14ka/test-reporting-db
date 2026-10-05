@@ -2,6 +2,7 @@ package org.example.db.helpers;
 
 import org.example.db.DbConnection;
 import org.example.db.dao.RowMapper;
+import org.example.exceptions.DbException;
 
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
@@ -22,7 +23,7 @@ public final class QueryExecutor {
             }
             return result;
         } catch (SQLException exception) {
-            throw new RuntimeException("Failed to execute select query: " + sql, exception);
+            throw new DbException("Failed to execute select query: " + sql, exception);
         }
     }
 
@@ -39,7 +40,7 @@ public final class QueryExecutor {
         try (var stmt = prepareStatement(sql, params)) {
             return stmt.executeUpdate();
         } catch (SQLException exception) {
-            throw new RuntimeException("Failed to execute update query: " + sql, exception);
+            throw new DbException("Failed to execute update query: " + sql, exception);
         }
     }
 
@@ -50,11 +51,11 @@ public final class QueryExecutor {
                 if (rs.next()) {
                     return rs.getLong(1);
                 } else {
-                    throw new RuntimeException("No generated key for: " + sql, null);
+                    throw new DbException("No generated key for: " + sql, null);
                 }
             }
         } catch (SQLException exception) {
-            throw new RuntimeException("Failed to execute insert query: " + sql, exception);
+            throw new DbException("Failed to execute insert query: " + sql, exception);
         }
     }
 

@@ -1,6 +1,8 @@
 package org.example.db;
 
 import org.example.data.ConfigManager;
+import org.example.exceptions.DbException;
+import org.example.utils.EnvUtils;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -16,15 +18,17 @@ public final class DbConnection {
     public static Connection get() {
         try {
             if (connection == null || connection.isClosed()) {
+                var config = ConfigManager.getInstance().getCustomConfigSchema().db();
+                String exceptionMessage = "%s env variable is not set (see README)";
                 connection = DriverManager.getConnection(
-                        ConfigManager.getInstance().getCustomConfigSchema().dbUrl(),
-                        requireEnv(ConfigManager.getInstance().getCustomConfigSchema().dbUserKey()),
-                        requireEnv(ConfigManager.getInstance().getCustomConfigSchema().dbPasswordKey())
+                        config.url(),
+                        EnvUtils.getEnv(config.userKey()).orElseThrow(() -> new DbException(exceptionMessage.formatted(config.userKey()))),
+                        EnvUtils.getEnv(config.passwordKey()).orElseThrow(() -> new DbException(exceptionMessage.formatted(config.passwordKey())))
                 );
             }
             return connection;
-        } catch (SQLException e) {
-            throw new RuntimeException("Failed to get database connection", e);
+        } catch (SQLException exception) {
+            throw new DbException("Failed to get database connection", exception);
         }
     }
 
@@ -33,16 +37,10 @@ public final class DbConnection {
             if (connection != null && !connection.isClosed()) {
                 connection.close();
             }
-        } catch (SQLException e) {
-            throw new RuntimeException("Failed to close database connection", e);
+        } catch (SQLException exception) {
+            throw new DbException("Failed to close database connection", exception);
         } finally {
             connection = null;
         }
-    }
-
-    private static String requireEnv(String name) {
-        String v = System.getenv(name);
-        if (v == null) throw new IllegalStateException(name + " env variable is not set (see README)");
-        return v;
     }
 }
