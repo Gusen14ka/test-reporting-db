@@ -5,6 +5,7 @@ import org.example.db.helpers.QueryExecutor;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Function;
@@ -14,6 +15,8 @@ public abstract class Dao<T extends Entity<K>, K> {
     private final String sqlFindById;
     private final String sqlFindAll;
     private final String sqlDeleteById;
+    private final String sqlFindByIdsTemplate;
+    private final String sqlDeleteByIdsTemplate;
 
     protected final String tableName;
     protected final Function<Long, K> keyMapper;
@@ -24,6 +27,8 @@ public abstract class Dao<T extends Entity<K>, K> {
         sqlFindById = "SELECT * FROM %s WHERE id = ?".formatted(tableName);
         sqlFindAll = "SELECT * FROM %s".formatted(tableName);
         sqlDeleteById = "DELETE FROM %s WHERE id = ?".formatted(tableName);
+        sqlFindByIdsTemplate = "SELECT * FROM " + tableName + " WHERE id IN (%s)";
+        sqlDeleteByIdsTemplate = "DELETE FROM " + tableName + " WHERE id IN (%s)";
 
         this.keyMapper = keyMapper;
     }
@@ -38,6 +43,24 @@ public abstract class Dao<T extends Entity<K>, K> {
 
     public int deleteById(K id) {
         return QueryExecutor.update(sqlDeleteById, id);
+    }
+
+    public List<T> findByIds(List<K> ids) {
+        if (ids.isEmpty()) {
+            return List.of();
+        }
+        return QueryExecutor.select(this::mapRow,
+                sqlFindByIdsTemplate.formatted(placeholders(ids.size())),
+                ids.toArray());
+    }
+
+    public int deleteByIds(List<K> ids) {
+        if (ids.isEmpty()) {
+            return 0;
+        }
+        return QueryExecutor.update(
+                sqlDeleteByIdsTemplate.formatted(placeholders(ids.size())),
+                ids.toArray());
     }
 
     public K insert(T entity) {
@@ -68,4 +91,8 @@ public abstract class Dao<T extends Entity<K>, K> {
 
     protected abstract String getInsertSql();
     protected abstract Object[] getInsertParams(T entity);
+
+    private static String placeholders(int count) {
+        return String.join(", ", Collections.nCopies(count, "?"));
+    }
 }
