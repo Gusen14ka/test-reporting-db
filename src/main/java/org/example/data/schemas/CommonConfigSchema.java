@@ -6,6 +6,7 @@ public record CommonConfigSchema(
         int logBodyLimit,
         DataBaseSchema db,
         ReportSchema report,
-        String browser
+        String browser,
+        int mockTestLimitDuration
 ) {
 }

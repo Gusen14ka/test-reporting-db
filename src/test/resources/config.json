@@ -2,6 +2,7 @@
   "baseUrl": "https://jsonplaceholder.typicode.com/",
   "randomStringLength": 15,
   "logBodyLimit": 200,
+  "mockTestLimitDuration": 300,
   "db": {
     "url": "jdbc:mysql://localhost:3306/union_reporting",
     "userKey": "DB_USER",
