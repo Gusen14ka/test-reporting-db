@@ -22,6 +22,7 @@ public class DataProcessingTest extends BaseTest {
     @BeforeMethod
     public void copyTestsWithRepeatedDigits() {
         Log.write(LOG_NAME, "Preconditions are running");
+        Log.write(LOG_NAME, "1. Find tests with repeated digits in Id in Db");
         TestDao testDao = new TestDao();
         List<TestModel> testsOrigin = testDao
                 .findWithRepeatedDigitsInId(TestDataManager.getInstance()
@@ -29,8 +30,9 @@ public class DataProcessingTest extends BaseTest {
                         .testDataLimit()
                 );
         Assert.assertFalse(testsOrigin.isEmpty(),
-                "There is no tests with repeated digits in Id");
+                "There are no tests with repeated digits in Id");
 
+        Log.write(LOG_NAME, "2. Copy found tests and change their attributes");
         var context = RunContext.getInstance();
         for (TestModel testModel : testsOrigin) {
             var copy = new TestModel(testModel);
@@ -54,6 +56,8 @@ public class DataProcessingTest extends BaseTest {
 
     @Test
     public void testDataProcessing() {
+        Log.write(LOG_NAME, "Test is running");
+        Log.write(LOG_NAME, "1. Imitate found test running");
         SoftAssert softAssert = new SoftAssert();
         TestDao testDao = new TestDao();
         for (var test : copiesTestModels) {
@@ -80,9 +84,11 @@ public class DataProcessingTest extends BaseTest {
     @AfterMethod(alwaysRun = true)
     public void deleteCopies() {
         Log.write(LOG_NAME, "Postconditions are running");
+        Log.write(LOG_NAME, "1. Delete modified tests from previous steps");
         if (copiesTestModels.isEmpty()) {
             return;
         }
+
         List<Long> ids = copiesTestModels.stream().map(TestModel::getId).toList();
         var testDao = new TestDao();
         int deleted = testDao.deleteByIds(ids);
