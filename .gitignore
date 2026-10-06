@@ -18,5 +18,5 @@ out/
 .DS_Store
 Thumbs.db
 
-# DB
-*.sql
+# DB dump
+dump/
