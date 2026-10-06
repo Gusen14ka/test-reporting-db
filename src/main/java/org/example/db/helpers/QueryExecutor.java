@@ -85,7 +85,7 @@ public final class QueryExecutor {
                 while (rs.next()) {
                     generatedKeys.add(rs.getLong(1));
                 }
-                if (generatedKeys.size() != paramsList.size()){
+                if (generatedKeys.size() != paramsList.size()) {
                     throw new DbException(EXCEPTION_TEMPLATE.formatted(sql));
                 }
                 return generatedKeys;
