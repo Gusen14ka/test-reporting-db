@@ -2,8 +2,6 @@ package org.example.db.helpers;
 
 import lombok.Getter;
 import org.example.data.ConfigManager;
-import org.example.db.dao.AuthorDao;
-import org.example.db.dao.ProjectDao;
 import org.example.db.dao.SessionDao;
 import org.example.db.dao.TestDao;
 import org.example.db.dto.TestReport;
@@ -33,17 +31,9 @@ public final class DbTestReporter {
                 .getCustomConfigSchema()
                 .report();
 
-        ProjectDao projectDao = new ProjectDao();
-        project = projectDao.getOrCreate(
-                config.projectName()
-        );
-
-        AuthorDao authorDao = new AuthorDao();
-        author = authorDao.getOrCreate(new Author(
-                config.authorName(),
-                config.login(),
-                config.email()
-        ));
+        var context = RunContext.getInstance();
+        project = context.getProject();
+        author = context.getAuthor();
 
         if (config.env() == null || config.env().isBlank()) {
             env = EnvUtils.getHostName();
