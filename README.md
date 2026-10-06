@@ -85,8 +85,12 @@ SELECT * FROM union_reporting.test ORDER BY id DESC LIMIT 10;
 ```
 src/main/java/org/example/db/
 ├── DbConnection        — одно соединение на весь прогон (ленивый синглтон)
+├── annotations/        — @Table, @Column, @Id: связь моделей с таблицами и колонками
+├── mapping/
+│   ├── EntityMeta      — читает аннотации модели (один раз, с кэшем): колонки, значения, сборка объекта из ResultSet
+│   └── SqlLoader       — загружает SQL-шаблоны из ресурсов (с кэшем)
 ├── entities/           — модели таблиц: TestModel, Project, Author, Session, Status
-├── dao/                — Dao<T, K> с общим CRUD + наследники с SQL под каждую таблицу
+├── dao/                — Dao<T, K> с общим CRUD + наследники только со специфичными запросами
 ├── helpers/
 │   ├── QueryExecutor   — вся механика JDBC: PreparedStatement, параметры, ключи, ошибки
 │   ├── RunContext      — текущие проект и автор (из конфига, getOrCreate)
@@ -96,12 +100,20 @@ src/main/java/org/example/db/
 src/test/java/org/example/
 ├── listeners/TestListener  — TestNG-листенер: переводит ITestResult в TestReport
 └── tests/
+    ├── BaseTest             — базовый класс тестов: подключает листенер, закрывает соединение после сьюта
     ├── GetPostTest          — существующие REST API автотесты (тест-кейс 1)
     ├── DataProcessingTest   — тест-кейс 2
     └── MockTestRunner       — мок прогона: случайный статус и время
+
+src/test/resources/sql/
+├── crud/               — шаблоны общих операций (insert, update, find_by_id, delete_by_ids, …)
+└── <таблица>/          — специфичные запросы (например, test/find_with_repeated_digits.sql)
 ```
 
-- **Общий CRUD** (`findById`, `findAll`, `findByIds`, `insert`, `insertAll`, `update`, `deleteById`, `deleteByIds`) реализован в `Dao`. Наследники задают только SQL, маппинг строки в модель и параметры вставки.
+- **Общий CRUD** (`findById`, `findAll`, `findByIds`, `insert`, `insertAll`, `update`, `deleteById`, `deleteByIds`) реализован в `Dao` один раз для всех таблиц. Наследники содержат только конструктор и специфичные запросы (`findByName`, `findByLogin`, `findWithRepeatedDigitsInId`).
+- **Модели размечены аннотациями:** `@Table(name = ...)` на классе, `@Column(name = ...)` на полях, `@Id` на ключе. Если `name` не задан, имя колонки совпадает с именем поля. `@Column(insertable = false)` — колонку заполняет БД (например, `session.created_time`).
+- **SQL хранится в файлах** `src/test/resources/sql/` как шаблоны с метками `{table}`, `{id}`, `{columns}`, `{placeholders}`, `{assignments}`, `{ids}`. `Dao` подставляет в них данные из `EntityMeta`, поэтому список колонок нигде не дублируется вручную. Значения всегда передаются через параметры `?`.
+- **Модель проверяется при первом обращении:** есть `@Table`, ровно один `@Id`, есть колонки кроме ключа, нет повторяющихся имён колонок, есть конструктор без аргументов, поля не примитивных типов. При ошибке — `IllegalStateException` с именем класса.
 - **Все запросы через `PreparedStatement`**, ошибки JDBC оборачиваются в `DbException`.
 - **Отчётность не роняет тесты:** если БД недоступна или учётные данные не заданы, листенер логирует ошибку, и тесты продолжают выполняться.
 - **Одна сессия на прогон:** `session_key` — случайный UUID.
