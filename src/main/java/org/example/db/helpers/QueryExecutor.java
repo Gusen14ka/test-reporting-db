@@ -95,12 +95,12 @@ public final class QueryExecutor {
         }
     }
 
-    private static PreparedStatement prepareStatement(String sql, Object... params) throws java.sql.SQLException {
+    private static PreparedStatement prepareStatement(String sql, Object... params) throws SQLException {
         return prepareStatementWithStateParam(sql, PreparedStatement.NO_GENERATED_KEYS, params);
     }
 
-    private static PreparedStatement prepareStatementWithStateParam(String sql, int state_param, Object... params) throws java.sql.SQLException {
-        var stmt = DbConnection.get().prepareStatement(sql, state_param);
+    private static PreparedStatement prepareStatementWithStateParam(String sql, int stateParam, Object... params) throws SQLException {
+        var stmt = DbConnection.get().prepareStatement(sql, stateParam);
         try {
             setParameters(stmt, params);
             return stmt;
@@ -110,7 +110,7 @@ public final class QueryExecutor {
         }
     }
 
-    private static void setParameters(PreparedStatement stmt, Object... params) throws java.sql.SQLException {
+    private static void setParameters(PreparedStatement stmt, Object... params) throws SQLException {
         for (int i = 0; i < params.length; i++) {
             stmt.setObject(i + 1, params[i]);
         }
