@@ -66,4 +66,9 @@ public final class RandomUtils {
 
         return string.toString();
     }
+
+    public static int getRandomInt(int min, int max) {
+        Log.write(LOG_NAME, "Getting random number");
+        return ThreadLocalRandom.current().nextInt(min, max + 1);
+    }
 }
