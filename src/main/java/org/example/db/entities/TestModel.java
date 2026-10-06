@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 
 @Data
 @NoArgsConstructor
-public class TestModel {
+public class TestModel implements Entity<Long> {
     private Long id;
     private String name;
     private Integer statusId;

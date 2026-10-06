@@ -59,6 +59,28 @@ public final class QueryExecutor {
         }
     }
 
+    public static List<Long> insertBatch(String sql, List<Object[]> paramsList) {
+        if (paramsList.isEmpty()) {
+            return List.of();
+        }
+        try (var stmt = prepareStatementWithStateParam(sql, PreparedStatement.RETURN_GENERATED_KEYS)) {
+            for (Object[] params : paramsList) {
+                setParameters(stmt, params);
+                stmt.addBatch();
+            }
+            stmt.executeBatch();
+            try (var rs = stmt.getGeneratedKeys()) {
+                var generatedKeys = new ArrayList<Long>();
+                while (rs.next()) {
+                    generatedKeys.add(rs.getLong(1));
+                }
+                return generatedKeys;
+            }
+        } catch (SQLException exception) {
+            throw new DbException("Failed to execute batch insert query: " + sql, exception);
+        }
+    }
+
     private static PreparedStatement prepareStatement(String sql, Object... params) throws java.sql.SQLException {
         return prepareStatementWithStateParam(sql, PreparedStatement.NO_GENERATED_KEYS, params);
     }

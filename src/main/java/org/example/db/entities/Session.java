@@ -15,7 +15,7 @@ import java.util.UUID;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class Session {
+public class Session implements Entity<Long> {
     private final static String LOG_NAME = "Session";
     private Long id;
     private String sessionKey;
@@ -33,7 +33,7 @@ public class Session {
         if (key != null && !key.isBlank()) {
             try {
                 buildNumber = EnvUtils.getEnv(key).map(Long::parseLong).orElseGet(System::currentTimeMillis);
-            } catch (Exception exception) {
+            } catch (NumberFormatException exception) {
                 buildNumber = System.currentTimeMillis();
                 Log.write(LogLevel.ERROR, LOG_NAME,
                         "Failed to get build number from env variable '%s': %s"

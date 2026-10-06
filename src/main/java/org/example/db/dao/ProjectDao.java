@@ -14,7 +14,7 @@ public class ProjectDao extends Dao<Project, Long> {
     private static final String SQL_FIND_BY_NAME = "SELECT * FROM project WHERE name = ?";
 
     public ProjectDao() {
-        super("project");
+        super("project", id -> id);
     }
 
     @Override
@@ -25,15 +25,20 @@ public class ProjectDao extends Dao<Project, Long> {
     }
 
     @Override
-    public Long insert(Project project) {
-        long id = QueryExecutor.insert(SQL_INSERT, project.getName());
-        project.setId(id);
-        return id;
+    public int update(Project project) {
+        return QueryExecutor.update(SQL_UPDATE, project.getName(), project.getId());
     }
 
     @Override
-    public int update(Project project) {
-        return QueryExecutor.update(SQL_UPDATE, project.getName(), project.getId());
+    protected String getInsertSql() {
+        return SQL_INSERT;
+    }
+
+    @Override
+    protected Object[] getInsertParams(Project entity) {
+        return new Object[]{
+                entity.getName()
+        };
     }
 
     public Optional<Project> findByName(String name) {

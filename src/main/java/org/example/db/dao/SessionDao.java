@@ -21,17 +21,7 @@ public class SessionDao extends Dao<Session, Long> {
             """;
 
     public SessionDao() {
-        super("session");
-    }
-
-    @Override
-    public Long insert(Session entity) {
-        long id = QueryExecutor.insert(SQL_INSERT,
-                entity.getSessionKey(),
-                entity.getBuildNumber()
-        );
-        entity.setId(id);
-        return id;
+        super("session", id -> id);
     }
 
     @Override
@@ -42,6 +32,19 @@ public class SessionDao extends Dao<Session, Long> {
                 entity.getBuildNumber(),
                 entity.getId()
         );
+    }
+
+    @Override
+    protected String getInsertSql() {
+        return SQL_INSERT;
+    }
+
+    @Override
+    protected Object[] getInsertParams(Session entity) {
+        return new Object[]{
+                entity.getSessionKey(),
+                entity.getBuildNumber()
+        };
     }
 
     @Override

@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class Status {
+public class Status implements Entity<Integer> {
     private Integer id;
     private String name;
 }

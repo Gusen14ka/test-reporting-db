@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class Author {
+public class Author implements Entity<Long> {
     private Long id;
     private String name;
     private String login;

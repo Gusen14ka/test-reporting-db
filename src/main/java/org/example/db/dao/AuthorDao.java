@@ -14,7 +14,7 @@ public class AuthorDao extends Dao<Author, Long> {
     private static final String SQL_FIND_BY_LOGIN = "SELECT * FROM author WHERE login = ?";
 
     public AuthorDao() {
-        super("author");
+        super("author", id -> id);
     }
 
     @Override
@@ -28,18 +28,24 @@ public class AuthorDao extends Dao<Author, Long> {
     }
 
     @Override
-    public Long insert(Author author) {
-        long id = QueryExecutor.insert(SQL_INSERT, author.getName(), author.getLogin(), author.getEmail());
-        author.setId(id);
-        return id;
-    }
-
-    @Override
     public int update(Author author) {
         return QueryExecutor.update(SQL_UPDATE,
                 author.getName(), author.getLogin(), author.getEmail(), author.getId());
     }
 
+    @Override
+    protected String getInsertSql() {
+        return SQL_INSERT;
+    }
+
+    @Override
+    protected Object[] getInsertParams(Author entity) {
+        return new Object[]{
+                entity.getName(),
+                entity.getLogin(),
+                entity.getEmail()
+        };
+    }
 
     public Optional<Author> findByLogin(String login) {
         return QueryExecutor.selectOne(this::mapRow, SQL_FIND_BY_LOGIN, login);

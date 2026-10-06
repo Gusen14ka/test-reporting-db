@@ -30,7 +30,7 @@ public class TestDao extends Dao<TestModel, Long> {
             """;
 
     public TestDao() {
-        super("test");
+        super("test", id -> id);
     }
 
     @Override
@@ -83,6 +83,27 @@ public class TestDao extends Dao<TestModel, Long> {
                 test.getAuthorId(),
                 test.getId()
         );
+    }
+
+    @Override
+    protected String getInsertSql() {
+        return SQL_INSERT;
+    }
+
+    @Override
+    protected Object[] getInsertParams(TestModel entity) {
+        return new Object[]{
+                entity.getName(),
+                entity.getStatusId(),
+                entity.getMethodName(),
+                entity.getProjectId(),
+                entity.getSessionId(),
+                entity.getStartTime(),
+                entity.getEndTime(),
+                entity.getEnv(),
+                entity.getBrowser(),
+                entity.getAuthorId()
+        };
     }
 
     public List<TestModel> findWithRepeatedDigitsInId(int limit) {
