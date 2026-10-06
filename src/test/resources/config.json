@@ -4,7 +4,7 @@
   "logBodyLimit": 200,
   "mockTestLimitDuration": 300,
   "db": {
-    "url": "jdbc:mysql://localhost:3306/union_reporting",
+    "url": "jdbc:mysql://localhost:3306/union_reporting?rewriteBatchedStatements=true",
     "userKey": "DB_USER",
     "passwordKey": "DB_PASSWORD"
   },

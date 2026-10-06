@@ -9,13 +9,14 @@ import org.example.db.entities.Author;
 import org.example.db.entities.Project;
 import org.example.db.entities.Session;
 import org.example.db.entities.TestModel;
+import org.example.logger.Log;
 import org.example.utils.EnvUtils;
 
 
 public final class DbTestReporter {
-    private final static String LOG_NAME = "DbTestReporter";
+    private static final String LOG_NAME = "DbTestReporter";
     @Getter(lazy = true)
-    private final static DbTestReporter instance = new DbTestReporter();
+    private static final DbTestReporter instance = new DbTestReporter();
 
     private final Project project;
     private final Author author;
@@ -26,6 +27,7 @@ public final class DbTestReporter {
     private final TestDao testDao = new TestDao();
 
     private DbTestReporter() {
+        Log.write(LOG_NAME, "Initializing database test reporter");
         var config = ConfigManager
                 .getInstance()
                 .getCustomConfigSchema()

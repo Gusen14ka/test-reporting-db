@@ -6,7 +6,7 @@ import org.example.db.entities.TestStatus;
 import java.time.LocalDateTime;
 
 
-public record TestReport (
+public record TestReport(
         @NonNull
         String name,
         TestStatus status,
@@ -14,5 +14,5 @@ public record TestReport (
         String methodName,
         LocalDateTime startTime,
         LocalDateTime endTime
-){
+) {
 }

@@ -14,7 +14,8 @@ import java.util.Optional;
 
 
 public class TestListener implements ITestListener {
-    private final static String LOG_NAME = "TestListener";
+    private static final String LOG_NAME = "TestListener";
+
     @Override
     public void onTestSuccess(ITestResult result) {
         pushToDatabase(result, TestStatus.PASSED);
@@ -50,7 +51,6 @@ public class TestListener implements ITestListener {
                     "Failed to report test result to database: %s"
                             .formatted(exception.getMessage())
             );
-
         }
     }
 }

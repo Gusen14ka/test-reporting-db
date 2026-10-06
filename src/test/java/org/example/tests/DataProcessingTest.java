@@ -17,7 +17,7 @@ import java.util.List;
 
 public class DataProcessingTest extends BaseTest {
     private static final String LOG_NAME = "Data Processing Test";
-    private List<TestModel> copiesTestModels = new ArrayList<>();
+    private final List<TestModel> copiesTestModels = new ArrayList<>();
 
     @BeforeMethod
     public void copyTestsWithRepeatedDigits() {
@@ -28,6 +28,8 @@ public class DataProcessingTest extends BaseTest {
                         .getDataProcessingTestSchema()
                         .testDataLimit()
                 );
+        Assert.assertFalse(testsOrigin.isEmpty(),
+                "There is no tests with repeated digits in Id");
 
         var context = RunContext.getInstance();
         for (TestModel testModel : testsOrigin) {
@@ -90,8 +92,8 @@ public class DataProcessingTest extends BaseTest {
                 "Not all copies were deleted"
         );
         Assert.assertTrue(testDao.findByIds(ids).isEmpty(),
-                "Copies still exist "
+                "Copies still exist"
         );
-        copiesTestModels = List.of();
+        copiesTestModels.clear();
     }
 }

@@ -12,15 +12,13 @@ import java.util.function.Function;
 
 
 public abstract class Dao<T extends Entity<K>, K> {
+    protected final String tableName;
+    protected final Function<Long, K> keyMapper;
     private final String sqlFindById;
     private final String sqlFindAll;
     private final String sqlDeleteById;
     private final String sqlFindByIdsTemplate;
     private final String sqlDeleteByIdsTemplate;
-
-    protected final String tableName;
-    protected final Function<Long, K> keyMapper;
-
 
     protected Dao(String tableName, Function<Long, K> keyMapper) {
         this.tableName = tableName;
@@ -31,6 +29,10 @@ public abstract class Dao<T extends Entity<K>, K> {
         sqlDeleteByIdsTemplate = "DELETE FROM " + tableName + " WHERE id IN (%s)";
 
         this.keyMapper = keyMapper;
+    }
+
+    private static String placeholders(int count) {
+        return String.join(", ", Collections.nCopies(count, "?"));
     }
 
     public Optional<T> findById(K id) {
@@ -90,9 +92,6 @@ public abstract class Dao<T extends Entity<K>, K> {
     protected abstract T mapRow(ResultSet rs) throws SQLException;
 
     protected abstract String getInsertSql();
-    protected abstract Object[] getInsertParams(T entity);
 
-    private static String placeholders(int count) {
-        return String.join(", ", Collections.nCopies(count, "?"));
-    }
+    protected abstract Object[] getInsertParams(T entity);
 }

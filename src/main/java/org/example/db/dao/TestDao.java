@@ -51,24 +51,6 @@ public class TestDao extends Dao<TestModel, Long> {
     }
 
     @Override
-    public Long insert(TestModel test) {
-        long id = QueryExecutor.insert(SQL_INSERT,
-                test.getName(),
-                test.getStatusId(),
-                test.getMethodName(),
-                test.getProjectId(),
-                test.getSessionId(),
-                test.getStartTime(),
-                test.getEndTime(),
-                test.getEnv(),
-                test.getBrowser(),
-                test.getAuthorId()
-        );
-        test.setId(id);
-        return id;
-    }
-
-    @Override
     public int update(TestModel test) {
         return QueryExecutor.update(SQL_UPDATE,
                 test.getName(),

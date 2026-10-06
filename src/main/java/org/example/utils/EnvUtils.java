@@ -9,9 +9,10 @@ import java.util.Optional;
 
 
 public final class EnvUtils {
-    private final static String LOG_NAME = "EnvUtils";
-    private final static String HOST_NAME_KEY_WIN = "COMPUTERNAME";
-    private final static String HOST_NAME_KEY_LINUX = "HOSTNAME";
+    private static final String LOG_NAME = "EnvUtils";
+    private static final String HOST_NAME_KEY_WIN = "COMPUTERNAME";
+    private static final String HOST_NAME_KEY_LINUX = "HOSTNAME";
+
     private EnvUtils() {
     }
 

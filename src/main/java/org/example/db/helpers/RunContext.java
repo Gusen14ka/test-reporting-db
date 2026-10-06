@@ -6,10 +6,12 @@ import org.example.db.dao.AuthorDao;
 import org.example.db.dao.ProjectDao;
 import org.example.db.entities.Author;
 import org.example.db.entities.Project;
+import org.example.logger.Log;
 
 
 @Getter
 public final class RunContext {
+    private static final String LOG_NAME = "RunContext";
     @Getter(lazy = true)
     private static final RunContext instance = new RunContext();
 
@@ -17,6 +19,7 @@ public final class RunContext {
     private final Author author;
 
     private RunContext() {
+        Log.write(LOG_NAME, "Initializing run context");
         var config = ConfigManager
                 .getInstance()
                 .getCustomConfigSchema()

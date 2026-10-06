@@ -1,8 +1,8 @@
 package org.example.data.schemas;
 
-public record DataBaseSchema (
+public record DataBaseSchema(
         String url,
         String userKey,
         String passwordKey
-){
+) {
 }

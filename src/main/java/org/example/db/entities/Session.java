@@ -16,7 +16,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Session implements Entity<Long> {
-    private final static String LOG_NAME = "Session";
+    private static final String LOG_NAME = "Session";
     private Long id;
     private String sessionKey;
     private LocalDateTime createdTime;
