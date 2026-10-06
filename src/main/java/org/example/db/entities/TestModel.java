@@ -2,23 +2,49 @@ package org.example.db.entities;
 
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.example.db.annotations.Column;
+import org.example.db.annotations.Id;
+import org.example.db.annotations.Table;
 
 import java.time.LocalDateTime;
 
 
 @Data
 @NoArgsConstructor
+@Table(name = "test")
 public class TestModel implements Entity<Long> {
+    @Id
+    @Column
     private Long id;
+
+    @Column
     private String name;
+
+    @Column(name = "status_id")
     private Integer statusId;
+
+    @Column(name = "method_name")
     private String methodName;
+
+    @Column(name = "project_id")
     private Long projectId;
+
+    @Column(name = "session_id")
     private Long sessionId;
+
+    @Column(name = "start_time")
     private LocalDateTime startTime;
+
+    @Column(name = "end_time")
     private LocalDateTime endTime;
+
+    @Column
     private String env;
+
+    @Column
     private String browser;
+
+    @Column(name = "author_id")
     private Long authorId;
 
     public TestModel(String name,
